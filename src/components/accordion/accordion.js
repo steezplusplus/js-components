@@ -9,16 +9,25 @@ export function createAccordion(panels) {
 
     const section = document.createElement('section');
     section.className = styles.section;
-    section.id = `section-${id}`;
 
     const button = document.createElement('button');
     button.className = styles.button;
+    button.type = 'button';
     button.textContent = title;
-    button['aria-expanded'] = expanded;
+    button.setAttribute('aria-expanded', String(expanded));
 
     const body = document.createElement('p');
     body.className = styles.body;
     body.textContent = description;
+    body.id = `panel-${id}`;
+    body.hidden = !expanded;
+    button.setAttribute('aria-controls', body.id);
+
+    button.addEventListener('click', () => {
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isExpanded));
+      body.hidden = isExpanded;
+    });
 
     section.appendChild(button);
     section.appendChild(body);
