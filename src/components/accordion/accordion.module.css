@@ -5,9 +5,12 @@
   border-top: 1px solid #ccc;
 }
 
+.item {
+  border-bottom: 1px solid #ccc;
+}
+
 .heading {
   margin: 0;
-  border-bottom: 1px solid #ccc;
   font: inherit;
 }
 

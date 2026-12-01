@@ -7,6 +7,9 @@ export function createAccordion(panels) {
   for (const panel of panels) {
     const { id, title, description, expanded } = panel;
 
+    const item = document.createElement('div');
+    item.className = styles.item;
+
     const heading = document.createElement('h3');
     heading.className = styles.heading;
 
@@ -30,8 +33,9 @@ export function createAccordion(panels) {
     });
 
     heading.appendChild(button);
-    accordion.appendChild(heading);
-    accordion.appendChild(body);
+    item.appendChild(heading);
+    item.appendChild(body);
+    accordion.appendChild(item);
   }
 
   return accordion;
