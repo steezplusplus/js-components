@@ -21,23 +21,28 @@ body {
   margin-bottom: 3rem;
 }
 
-.page h1,
-.page h2 {
+.page-title,
+.component-section__title {
   margin: 0;
   line-height: 1.25;
 }
 
-.page h1 {
+.page-title {
   font-size: 2rem;
 }
 
-.page h2 {
+.component-section__title {
   font-size: 1.25rem;
 }
 
-.page p {
+.page-description,
+.component-section__description {
   margin: 0.5rem 0 0;
   color: #555;
+}
+
+.component-section + .component-section {
+  margin-top: 3rem;
 }
 
 :focus-visible {
