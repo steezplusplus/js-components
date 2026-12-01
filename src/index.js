@@ -6,7 +6,7 @@ const accordionPanels = [
     title: 'What is an accordion?',
     description:
       'A compact component that lets people reveal only the details they need, right when they need them.',
-    expanded: true,
+    expanded: false,
   },
   {
     id: 'when',

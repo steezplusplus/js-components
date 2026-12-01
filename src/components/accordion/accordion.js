@@ -7,32 +7,31 @@ export function createAccordion(panels) {
   for (const panel of panels) {
     const { id, title, description, expanded } = panel;
 
-    const section = document.createElement('section');
-    section.className = styles.section;
+    const heading = document.createElement('h3');
+    heading.className = styles.heading;
 
     const button = document.createElement('button');
     button.className = styles.button;
     button.type = 'button';
     button.textContent = title;
-    button.setAttribute('aria-expanded', String(expanded));
+    button.setAttribute('aria-expanded', expanded);
+    button.setAttribute('aria-controls', id);
 
-    const body = document.createElement('p');
+    const body = document.createElement('div');
     body.className = styles.body;
-    body.textContent = description;
-    body.id = `panel-${id}`;
+    body.textContent = description; // TODO What if this was an html element instead of just a string?
+    body.id = id;
     body.hidden = !expanded;
-    button.setAttribute('aria-controls', body.id);
 
     button.addEventListener('click', () => {
       const isExpanded = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!isExpanded));
+      button.setAttribute('aria-expanded', !isExpanded);
       body.hidden = isExpanded;
     });
 
-    section.appendChild(button);
-    section.appendChild(body);
-
-    accordion.appendChild(section);
+    heading.appendChild(button);
+    accordion.appendChild(heading);
+    accordion.appendChild(body);
   }
 
   return accordion;
