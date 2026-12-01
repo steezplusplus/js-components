@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "eamodio.gitlens",
+    "esbenp.prettier-vscode",
+    "monokai.theme-monokai-pro-vscode",
+    "vivaxy.vscode-conventional-commits"
+  ]
+}
