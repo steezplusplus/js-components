@@ -1,19 +1,28 @@
 .accordion {
   display: flex;
   flex-direction: column;
+  margin-top: 1rem;
+  border-top: 1px solid #ccc;
 }
 
 .section {
-  border: 2px solid gray;
-  padding: 1rem;
+  border-bottom: 1px solid #ccc;
 }
 
 .button {
   width: 100%;
-  font-size: 1.25rem;
+  padding: 0.875rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }
 
 .body {
-  font-size: 1rem;
+  margin: 0;
+  padding: 0 0 1rem;
+  color: #555;
 }
-
