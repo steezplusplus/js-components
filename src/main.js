@@ -1,9 +1,22 @@
 import { createAccordion } from './components/accordion/accordion.js';
 
 const accordionPanels = [
-    { id: 0, title: 'Example Title 1', description: 'Example description 1', expanded: false },
-    { id: 1, title: 'Example Title 2', description: 'Example description 2', expanded: false },
-    { id: 2, title: 'Example Title 3', description: 'Example description 3', expanded: false },
-]
+  {
+    id: 'what',
+    title: 'What is an accordion?',
+    description:
+      'A compact component that lets people reveal only the details they need, right when they need them.',
+    expanded: true,
+  },
+  {
+    id: 'when',
+    title: 'When should I use one?',
+    description:
+      'Use an accordion for related, optional details. Keep important information visible and easy to find.',
+    expanded: false,
+  },
+];
 const accordionRoot = document.querySelector('#accordion-root');
-accordionRoot.append(createAccordion(accordionPanels));
+if (accordionRoot) {
+  accordionRoot.append(createAccordion(accordionPanels));
+}

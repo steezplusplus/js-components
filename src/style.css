@@ -1,41 +1,46 @@
-/* CSS RESET  */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-* {
-  margin: 0;
-}
-
 body {
-  min-height: 100vh;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  color: #222;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
 }
 
-img,
-picture,
-video,
-canvas,
-svg {
-  display: block;
-  max-width: 100%;
+.page {
+  width: min(100% - 2rem, 40rem);
+  margin: 4rem auto;
 }
 
-input,
-button,
-textarea,
-select {
-  font: inherit;
+.page-header {
+  margin-bottom: 3rem;
 }
 
-button {
-  cursor: pointer;
+.page h1,
+.page h2 {
+  margin: 0;
+  line-height: 1.25;
 }
 
-ul[role='list'],
-ol[role='list'] {
-  list-style: none;
+.page h1 {
+  font-size: 2rem;
+}
+
+.page h2 {
+  font-size: 1.25rem;
+}
+
+.page p {
+  margin: 0.5rem 0 0;
+  color: #555;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
