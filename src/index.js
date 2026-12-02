@@ -1,4 +1,5 @@
 import { createAccordion } from './components/accordion/accordion.js';
+import { createTabs } from './components/tabs/tabs.js';
 
 const accordionPanels = [
   {
@@ -16,7 +17,15 @@ const accordionPanels = [
     expanded: false,
   },
 ];
+
 const accordionRoot = document.querySelector('#accordion-root');
 if (accordionRoot) {
   accordionRoot.append(createAccordion(accordionPanels));
 }
+
+const tabsProps = [
+  { label: 'Label 1', content: 'Content 1' },
+  { label: 'Label 2', content: 'Content 2' },
+];
+
+createTabs('tabs-root', tabsProps, 0);
