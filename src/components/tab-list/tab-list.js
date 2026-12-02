@@ -3,14 +3,15 @@ export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
   root.setAttribute('role', 'tablist');
   root.setAttribute('aria-label', 'Tabs'); // TODO: Make this a parameter
 
-  const tabList = [];
-  const tabPanel = [];
+  const tabBtns = [];
+  const tabPanels = [];
 
   let activeTab = initActiveTab;
 
   const updateActiveTab = (newActiveTab) => {
-    const newTabList = [];
-    const newTabPanel = [];
+    const newTabBtns = [];
+    const newTabPanels = [];
+
     for (let i = 0; i < tabs.length; i++) {
       const tab = tabs[i];
 
@@ -21,17 +22,17 @@ export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
       tabBtn.setAttribute('role', 'tab');
       tabBtn.setAttribute('aria-controls', `${rootId}-tab-panel-${i}`);
       tabBtn.addEventListener('click', () => updateActiveTab(i));
-      newTabList.push(tabBtn);
+      newTabBtns.push(tabBtn);
 
       const tabPanel = document.createElement('div');
       tabPanel.textContent = tab.content;
       tabPanel.id = `${rootId}-tab-panel-${i}`;
       tabPanel.setAttribute('role', 'tabpanel');
       tabPanel.hidden = i !== newActiveTab;
-      newTabPanel.push(tabPanel);
+      newTabPanels.push(tabPanel);
     }
 
-    root.replaceChildren(...newTabList, ...newTabPanel);
+    root.replaceChildren(...newTabBtns, ...newTabPanels);
   };
 
   for (let i = 0; i < tabs.length; i++) {
@@ -44,15 +45,15 @@ export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
     tabBtn.setAttribute('role', 'tab');
     tabBtn.setAttribute('aria-controls', `${rootId}-tab-panel-${i}`);
     tabBtn.addEventListener('click', () => updateActiveTab(i));
-    tabList.push(tabBtn);
+    tabBtns.push(tabBtn);
 
     const tabPanel = document.createElement('div');
     tabPanel.textContent = tab.content;
     tabPanel.id = `${rootId}-tab-panel-${i}`;
     tabPanel.setAttribute('role', 'tabpanel');
     tabPanel.hidden = i !== activeTab;
-    tabPanel.push(tabPanel);
+    tabPanels.push(tabPanel);
   }
 
-  root.append(...tabList, ...tabPanel);
+  root.append(...tabBtns, ...tabPanels);
 }
