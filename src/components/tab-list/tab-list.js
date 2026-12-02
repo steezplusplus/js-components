@@ -1,12 +1,11 @@
+// TODO: Keyboard controls
 export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
-  const root = document.getElementById(rootId);
-  root.setAttribute('role', 'tablist');
+  const root = document.getElementById(rootId); // TODO: Check that root exists
+  root.setAttribute('role', 'tablist'); // TODO Wrong place
   root.setAttribute('aria-label', 'Tabs'); // TODO: Make this a parameter
 
   const tabBtns = [];
   const tabPanels = [];
-
-  let activeTab = initActiveTab;
 
   const updateActiveTab = (newActiveTab) => {
     const newTabBtns = [];
@@ -24,6 +23,7 @@ export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
       tabBtn.addEventListener('click', () => updateActiveTab(i));
       newTabBtns.push(tabBtn);
 
+      // TODO: Needs aria-labelledby
       const tabPanel = document.createElement('div');
       tabPanel.textContent = tab.content;
       tabPanel.id = `${rootId}-tab-panel-${i}`;
@@ -32,6 +32,7 @@ export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
       newTabPanels.push(tabPanel);
     }
 
+    // TODO: replaceChildren makes the user lose focus, programmatically re add it
     root.replaceChildren(...newTabBtns, ...newTabPanels);
   };
 
@@ -41,7 +42,7 @@ export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
     const tabBtn = document.createElement('button');
     tabBtn.textContent = tab.label;
     tabBtn.id = `${rootId}-tab-btn-${i}`;
-    tabBtn.setAttribute('aria-selected', i === activeTab);
+    tabBtn.setAttribute('aria-selected', i === initActiveTab);
     tabBtn.setAttribute('role', 'tab');
     tabBtn.setAttribute('aria-controls', `${rootId}-tab-panel-${i}`);
     tabBtn.addEventListener('click', () => updateActiveTab(i));
@@ -51,7 +52,7 @@ export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
     tabPanel.textContent = tab.content;
     tabPanel.id = `${rootId}-tab-panel-${i}`;
     tabPanel.setAttribute('role', 'tabpanel');
-    tabPanel.hidden = i !== activeTab;
+    tabPanel.hidden = i !== initActiveTab;
     tabPanels.push(tabPanel);
   }
 
