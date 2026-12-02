@@ -25,7 +25,8 @@ export function createTabs(rootId = '', tabs = [], initActiveTab = 0) {
       tabBody.hidden = i !== newActiveTab;
       newTabPanel.push(tabBody);
     }
-    root.root.append(...tabList, ...tabPanel);
+
+    root.replaceChildren(...newTabList, ...newTabPanel);
   };
 
   for (let i = 0; i < tabs.length; i++) {
