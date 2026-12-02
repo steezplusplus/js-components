@@ -1,7 +1,7 @@
 import { createAccordion } from './components/accordion/accordion.js';
-import { createTabs } from './components/tabs/tabs.js';
+import { createTabList } from './components/tab-list/tab-list.js';
 
-const accordionPanels = [
+const accordionProps = [
   {
     id: 'what',
     title: 'What is an accordion?',
@@ -18,14 +18,15 @@ const accordionPanels = [
   },
 ];
 
-const accordionRoot = document.querySelector('#accordion-root');
-if (accordionRoot) {
-  accordionRoot.append(createAccordion(accordionPanels));
-}
-
 const tabsProps = [
   { label: 'Label 1', content: 'Content 1' },
   { label: 'Label 2', content: 'Content 2' },
 ];
 
-createTabs('tabs-root', tabsProps, 0);
+// TODO: Update createAccordion' function params to accept a root as prop similar to createTabs()
+const accordionRoot = document.querySelector('#accordion-root');
+if (accordionRoot) {
+  accordionRoot.append(createAccordion(accordionProps));
+}
+
+createTabList('tabs-root', tabsProps, 0);
