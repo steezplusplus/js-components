@@ -1,21 +1,21 @@
+import { loremIpsum } from 'lorem-ipsum';
+
 export const accordionProps = [
   {
     id: '0',
     title: 'What is an accordion?',
-    description:
-      'A compact component that lets people reveal only the details they need, right when they need them.',
+    description: loremIpsum({ count: 2, units: 'sentences' }),
     expanded: false,
   },
   {
     id: '1',
     title: 'When should I use one?',
-    description:
-      'Use an accordion for related, optional details. Keep important information visible and easy to find.',
+    description: loremIpsum({ count: 2, units: 'sentences' }),
     expanded: false,
   },
 ];
 
 export const tabsProps = [
-  { label: 'Label 1', content: 'Content 1' },
-  { label: 'Label 2', content: 'Content 2' },
+  { label: 'Label 1', content: loremIpsum({ count: 2, units: 'sentences' }) },
+  { label: 'Label 2', content: loremIpsum({ count: 2, units: 'sentences' }) },
 ];
