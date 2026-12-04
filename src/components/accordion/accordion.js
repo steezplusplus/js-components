@@ -1,6 +1,11 @@
 import styles from './accordion.module.css';
 
-export function createAccordion(panels) {
+export function createAccordion(rootId = '', panels = []) {
+  const root = document.getElementById(rootId);
+  if (!root) {
+    throw new Error(`Accordion element with id "${rootId}" was not found.`);
+  }
+
   const accordion = document.createElement('div');
   accordion.className = styles.accordion;
 
@@ -38,5 +43,5 @@ export function createAccordion(panels) {
     accordion.appendChild(item);
   }
 
-  return accordion;
+  root.append(accordion);
 }

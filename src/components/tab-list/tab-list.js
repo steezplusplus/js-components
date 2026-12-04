@@ -1,6 +1,10 @@
 // TODO: Keyboard controls
 export function createTabList(rootId = '', tabs = [], initActiveTab = 0) {
-  const root = document.getElementById(rootId); // TODO: Check that root exists
+  const root = document.getElementById(rootId);
+  if (!root) {
+    throw new Error(`TabList element with id "${rootId}" was not found.`);
+  }
+
   root.setAttribute('role', 'tablist'); // TODO Wrong place
   root.setAttribute('aria-label', 'Tabs'); // TODO: Make this a parameter
 
