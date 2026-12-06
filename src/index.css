@@ -4,9 +4,14 @@
   box-sizing: border-box;
 }
 
+:root {
+  --color-text: #222;
+  --color-text-muted: #555;
+}
+
 body {
   margin: 0;
-  color: #222;
+  color: var(--color-text);
   font:
     16px/1.5 system-ui,
     sans-serif;
@@ -38,7 +43,7 @@ body {
 .page-description,
 .component-section__description {
   margin: 0.5rem 0 0;
-  color: #555;
+  color: var(--color-text-muted);
 }
 
 .component-section + .component-section {
