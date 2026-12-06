@@ -1,3 +1,5 @@
+import styles from './tabs.module.css';
+
 export function mountTabs(root, tabs = [], initActiveTabId = '') {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Root element for Tabs not found');
@@ -12,7 +14,10 @@ export function mountTabs(root, tabs = [], initActiveTabId = '') {
     : tabs[0].id;
 
   const tabList = document.createElement('div');
+  tabList.className = styles.tabList;
+
   const tabPanels = document.createElement('div');
+  tabPanels.className = styles.tabPanels;
 
   const updateActiveTab = (newActiveTabId) => {
     activeTabId = newActiveTabId;
@@ -27,7 +32,10 @@ export function mountTabs(root, tabs = [], initActiveTabId = '') {
     const { id, label, content } = tab;
 
     const tabBtn = document.createElement('button');
+    tabBtn.className = styles.tab;
+
     const tabPanel = document.createElement('div');
+    tabPanel.className = styles.panel;
 
     const tabPanelId = `tab-panel-${id}`;
 
