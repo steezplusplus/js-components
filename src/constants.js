@@ -16,6 +16,14 @@ export const accordionProps = [
 ];
 
 export const tabsProps = [
-  { label: 'Label 1', content: loremIpsum({ count: 2, units: 'sentences' }) },
-  { label: 'Label 2', content: loremIpsum({ count: 2, units: 'sentences' }) },
+  {
+    id: '0',
+    label: 'Label 1',
+    content: loremIpsum({ count: 2, units: 'sentences' }),
+  },
+  {
+    id: '1',
+    label: 'Label 2',
+    content: loremIpsum({ count: 2, units: 'sentences' }),
+  },
 ];

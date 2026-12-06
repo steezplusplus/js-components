@@ -6,4 +6,4 @@ const accordionRoot = document.getElementById('accordion-root');
 mountAccordion(accordionRoot, accordionProps);
 
 const tabsRoot = document.getElementById('tabs-root');
-mountTabs(tabsRoot, tabsProps, 0);
+mountTabs(tabsRoot, tabsProps, '0');
