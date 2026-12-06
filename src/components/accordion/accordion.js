@@ -2,45 +2,47 @@ import styles from './accordion.module.css';
 
 export function mountAccordion(root, panels = []) {
   if (!(root instanceof HTMLElement)) {
-    throw new Error('Accordion root must be an HTMLElement.');
+    throw new Error('Accordion root not found');
   }
 
-  const accordion = document.createElement('div');
-  accordion.className = styles.accordion;
+  root.className = styles.accordion;
 
-  for (const panel of panels) {
-    const { id, title, description, expanded } = panel;
+  const panelList = panels.map((panel) => {
+    const { id, title, content, expanded } = panel;
 
-    const item = document.createElement('div');
-    item.className = styles.item;
+    const panelItem = document.createElement('div');
+    panelItem.className = styles.item;
 
-    const heading = document.createElement('h3');
-    heading.className = styles.heading;
+    const panelHeading = document.createElement('h3');
+    panelHeading.className = styles.heading;
 
-    const button = document.createElement('button');
-    button.className = styles.button;
-    button.type = 'button';
-    button.textContent = title;
-    button.setAttribute('aria-expanded', expanded);
-    button.setAttribute('aria-controls', id);
+    const panelButton = document.createElement('button');
+    panelButton.className = styles.button;
 
-    const body = document.createElement('div');
-    body.className = styles.body;
-    body.textContent = description; // TODO What if this was an html element instead of just a string?
-    body.id = id;
-    body.hidden = !expanded;
+    const panelSection = document.createElement('div');
+    panelSection.className = styles.body;
 
-    button.addEventListener('click', () => {
-      const isExpanded = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', !isExpanded);
-      body.hidden = isExpanded;
+    const panelSectionId = `panel-${id}`; // TODO: Not safe; collision ID
+
+    panelButton.textContent = title;
+    panelButton.setAttribute('type', 'button');
+    panelButton.setAttribute('aria-expanded', expanded);
+    panelButton.setAttribute('aria-controls', panelSectionId);
+
+    panelSection.textContent = content;
+    panelSection.hidden = !expanded;
+    panelSection.id = panelSectionId;
+
+    panelButton.addEventListener('click', () => {
+      const isExpanded = panelButton.getAttribute('aria-expanded') === 'true';
+      panelButton.setAttribute('aria-expanded', !isExpanded);
+      panelSection.hidden = isExpanded;
     });
 
-    heading.appendChild(button);
-    item.appendChild(heading);
-    item.appendChild(body);
-    accordion.appendChild(item);
-  }
+    panelHeading.append(panelButton);
+    panelItem.append(panelHeading, panelSection);
+    return panelItem;
+  });
 
-  root.append(accordion);
+  root.append(...panelList);
 }

@@ -4,13 +4,13 @@ export const accordionProps = [
   {
     id: '0',
     title: 'What is an accordion?',
-    description: loremIpsum({ count: 2, units: 'sentences' }),
-    expanded: false,
+    content: loremIpsum({ count: 2, units: 'sentences' }),
+    expanded: true,
   },
   {
     id: '1',
     title: 'When should I use one?',
-    description: loremIpsum({ count: 2, units: 'sentences' }),
+    content: loremIpsum({ count: 2, units: 'sentences' }),
     expanded: false,
   },
 ];
