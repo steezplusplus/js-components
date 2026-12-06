@@ -1,9 +1,8 @@
 import styles from './accordion.module.css';
 
-export function createAccordion(rootId = '', panels = []) {
-  const root = document.getElementById(rootId);
-  if (!root) {
-    throw new Error(`Accordion element with id "${rootId}" was not found.`);
+export function mountAccordion(root, panels = []) {
+  if (!(root instanceof HTMLElement)) {
+    throw new Error('Accordion root must be an HTMLElement.');
   }
 
   const accordion = document.createElement('div');

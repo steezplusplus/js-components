@@ -1,7 +1,9 @@
-import { createAccordion } from './components/accordion/accordion.js';
-import { TabList } from './components/tab-list/tab-list.js';
+import { mountAccordion } from './components/accordion/accordion.js';
+import { mountTabList } from './components/tab-list/tab-list.js';
 import { accordionProps, tabsProps } from './constants.js';
 
-createAccordion('accordion-root', accordionProps);
+const accordionRoot = document.getElementById('accordion-root');
+mountAccordion(accordionRoot, accordionProps);
 
-TabList('tabs-root', tabsProps, 0);
+const tabListRoot = document.getElementById('tabs-root');
+mountTabList(tabListRoot, tabsProps, 0);

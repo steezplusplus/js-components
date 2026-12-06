@@ -1,11 +1,10 @@
 // TODO: Missing keybaord controls, role tab and tablist missing, losing tabindex
-export function TabList(rootId = '', tabs = [], initActiveTab = 0) {
-  const root = document.getElementById(rootId);
-
-  if (!root) {
-    throw new Error(`TabList element with id "${rootId}" was not found.`);
+export function mountTabList(root, tabs = [], initActiveTab = 0) {
+  if (!(root instanceof HTMLElement)) {
+    throw new Error('Tab list root must be an HTMLElement.');
   }
 
+  const rootId = root.id;
   const tabBtns = [];
   const tabPanels = [];
 
