@@ -5,7 +5,7 @@ export const accordionProps = [
     id: '0',
     title: 'What is an accordion?',
     content: loremIpsum({ count: 2, units: 'sentences' }),
-    expanded: true,
+    expanded: false,
   },
   {
     id: '1',
