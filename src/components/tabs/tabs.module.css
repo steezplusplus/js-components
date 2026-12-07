@@ -1,10 +1,10 @@
-.tabList {
+[role='tablist'] {
   display: flex;
   margin-top: 1rem;
   border-bottom: 1px solid var(--color-border);
 }
 
-.tab {
+[role='tablist'] > [role='tab'] {
   margin-bottom: -1px;
   padding: 0.875rem 0.75rem;
   border: 0;
@@ -16,15 +16,15 @@
   cursor: pointer;
 }
 
-.tab[aria-selected='true'] {
+[role='tablist'] > [role='tab'][aria-selected='true'] {
   border-bottom-color: currentColor;
 }
 
-.tabPanels {
+[role='tablist'] + :has(> [role='tabpanel']) {
   padding: 1rem 0;
   color: var(--color-text-muted);
 }
 
-.panel {
+[role='tablist'] + :has(> [role='tabpanel']) > [role='tabpanel'] {
   margin: 0;
 }

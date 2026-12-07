@@ -1,5 +1,6 @@
-import styles from './tabs.module.css';
+import './tabs.module.css';
 
+// TODO Aria attributes missing
 export function mountTabs(root, tabs = [], initActiveTabId = '') {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Root element for Tabs not found');
@@ -9,15 +10,15 @@ export function mountTabs(root, tabs = [], initActiveTabId = '') {
     throw new Error('Tabs cannot be an empty array');
   }
 
+  // Active tab defaults to the 0'th tab if not provided
   let activeTabId = tabs.find((tab) => tab.id === initActiveTabId)
     ? initActiveTabId
     : tabs[0].id;
 
   const tabList = document.createElement('div');
-  tabList.className = styles.tabList;
+  tabList.setAttribute('role', 'tablist');
 
   const tabPanels = document.createElement('div');
-  tabPanels.className = styles.tabPanels;
 
   const updateActiveTab = (newActiveTabId) => {
     activeTabId = newActiveTabId;
@@ -32,10 +33,10 @@ export function mountTabs(root, tabs = [], initActiveTabId = '') {
     const { id, label, content } = tab;
 
     const tabBtn = document.createElement('button');
-    tabBtn.className = styles.tab;
+    tabBtn.setAttribute('role', 'tab');
 
     const tabPanel = document.createElement('div');
-    tabPanel.className = styles.panel;
+    tabPanel.setAttribute('role', 'tabpanel');
 
     const tabPanelId = `tab-panel-${id}`;
 
