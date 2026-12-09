@@ -1,8 +1,15 @@
 import styles from './accordion.module.css';
 
+// TODO: Rewrite styles using attribute selectors
+// TODO: Add missing aria attributes
+// TODO: Add up/down arrow to each panel
 export function mountAccordion(root, panels = []) {
   if (!(root instanceof HTMLElement)) {
-    throw new Error('Accordion root not found');
+    throw new Error('Accordion root not found.');
+  }
+
+  if (panels.length === 0) {
+    throw new Error('Panels cannot be an empty array.');
   }
 
   root.className = styles.accordion;
