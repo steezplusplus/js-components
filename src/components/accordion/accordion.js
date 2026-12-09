@@ -8,7 +8,7 @@ export function mountAccordion(root, panels = []) {
   root.className = styles.accordion;
 
   const panelList = panels.map((panel) => {
-    const { id, title, content, expanded } = panel;
+    const { id, title, content } = panel;
 
     const panelItem = document.createElement('div');
     panelItem.className = styles.item;
@@ -26,11 +26,11 @@ export function mountAccordion(root, panels = []) {
 
     panelButton.textContent = title;
     panelButton.setAttribute('type', 'button');
-    panelButton.setAttribute('aria-expanded', expanded);
+    panelButton.setAttribute('aria-expanded', false);
     panelButton.setAttribute('aria-controls', panelSectionId);
 
     panelSection.textContent = content;
-    panelSection.hidden = !expanded;
+    panelSection.hidden = true;
     panelSection.id = panelSectionId;
 
     panelButton.addEventListener('click', () => {
