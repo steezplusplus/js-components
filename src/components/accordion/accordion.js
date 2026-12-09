@@ -1,7 +1,6 @@
 import styles from './accordion.module.css';
 
 // TODO: Rewrite styles using attribute selectors
-// TODO: Add missing aria attributes
 // TODO: Add up/down arrow to each panel
 export function mountAccordion(root, panels = []) {
   if (!(root instanceof HTMLElement)) {
@@ -16,6 +15,8 @@ export function mountAccordion(root, panels = []) {
 
   const panelList = panels.map((panel) => {
     const { id, title, content } = panel;
+    const panelSectionId = `panel-${id}`;
+    const panelButtonId = `panel-btn-${id}`;
 
     const panelItem = document.createElement('div');
     panelItem.className = styles.item;
@@ -25,20 +26,19 @@ export function mountAccordion(root, panels = []) {
 
     const panelButton = document.createElement('button');
     panelButton.className = styles.button;
-
-    const panelSection = document.createElement('div');
-    panelSection.className = styles.body;
-
-    const panelSectionId = `panel-${id}`; // TODO: Not safe; collision ID
-
     panelButton.textContent = title;
-    panelButton.setAttribute('type', 'button');
+    panelButton.id = panelButtonId;
+    panelButton.type = 'button';
     panelButton.setAttribute('aria-expanded', false);
     panelButton.setAttribute('aria-controls', panelSectionId);
 
+    const panelSection = document.createElement('div');
+    panelSection.className = styles.body;
     panelSection.textContent = content;
-    panelSection.hidden = true;
     panelSection.id = panelSectionId;
+    panelSection.hidden = true;
+    panelSection.role = 'region';
+    panelSection.setAttribute('aria-labelledby', panelButtonId);
 
     panelButton.addEventListener('click', () => {
       const isExpanded = panelButton.getAttribute('aria-expanded') === 'true';
