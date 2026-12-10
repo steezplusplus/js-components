@@ -1,32 +1,29 @@
-.accordion {
+[data-component='accordion'] {
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--color-border);
-}
 
-.item {
-  border-bottom: 1px solid var(--color-border);
-}
+  & h3 {
+    margin: 0;
+    font: inherit;
+  }
 
-.heading {
-  margin: 0;
-  font: inherit;
-}
+  & button[type='button'] {
+    width: 100%;
+    padding: 0.875rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
 
-.button {
-  width: 100%;
-  padding: 0.875rem 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.body {
-  margin: 0;
-  padding: 0 0 1rem;
-  color: var(--color-text-muted);
+  & [role='region'] {
+    margin: 0;
+    padding: 0 0 1rem;
+    color: var(--color-text-muted);
+    border-bottom: 1px solid var(--color-border);
+  }
 }

@@ -1,6 +1,5 @@
-import styles from './accordion.module.css';
+import './accordion.module.css';
 
-// TODO: Rewrite styles using attribute selectors
 // TODO: Add up/down arrow to each panel
 export function mountAccordion(root, panels = []) {
   if (!(root instanceof HTMLElement)) {
@@ -11,7 +10,7 @@ export function mountAccordion(root, panels = []) {
     throw new Error('Panels cannot be an empty array.');
   }
 
-  root.className = styles.accordion;
+  root.dataset.component = 'accordion';
 
   const panelItems = panels.map((panel) => {
     const { id, title, content } = panel;
@@ -19,13 +18,10 @@ export function mountAccordion(root, panels = []) {
     const panelButtonId = `panel-btn-${id}`;
 
     const panelItem = document.createElement('div');
-    panelItem.className = styles.item;
 
     const panelHeading = document.createElement('h3');
-    panelHeading.className = styles.heading;
 
     const panelButton = document.createElement('button');
-    panelButton.className = styles.button;
     panelButton.textContent = title;
     panelButton.id = panelButtonId;
     panelButton.type = 'button';
@@ -33,7 +29,6 @@ export function mountAccordion(root, panels = []) {
     panelButton.setAttribute('aria-controls', panelSectionId);
 
     const panelSection = document.createElement('div');
-    panelSection.className = styles.body;
     panelSection.textContent = content;
     panelSection.id = panelSectionId;
     panelSection.hidden = true;
