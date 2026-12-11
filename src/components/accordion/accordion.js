@@ -28,6 +28,10 @@ export function mountAccordion(root, panels = []) {
     panelButton.setAttribute('aria-expanded', 'false');
     panelButton.setAttribute('aria-controls', panelSectionId);
 
+    const panelIcon = document.createElement('span');
+    panelIcon.dataset.icon = 'plus-sign';
+    panelIcon.setAttribute('aria-hidden', 'true');
+
     const panelSection = document.createElement('div');
     panelSection.textContent = content;
     panelSection.id = panelSectionId;
@@ -39,8 +43,10 @@ export function mountAccordion(root, panels = []) {
       const isExpanded = panelButton.getAttribute('aria-expanded') === 'true';
       panelButton.setAttribute('aria-expanded', !isExpanded);
       panelSection.hidden = isExpanded;
+      panelIcon.dataset.icon = isExpanded ? 'plus-sign' : 'minus-sign';
     });
 
+    panelButton.append(panelIcon);
     panelHeading.append(panelButton);
     panelItem.append(panelHeading, panelSection);
     return panelItem;
