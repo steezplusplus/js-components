@@ -1,6 +1,5 @@
 import './accordion.module.css';
 
-// TODO: Add up/down arrow to each panel
 export function mountAccordion(root, panels = []) {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Accordion root not found.');
