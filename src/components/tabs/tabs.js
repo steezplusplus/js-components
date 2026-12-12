@@ -1,14 +1,19 @@
 import './tabs.module.css';
 
-// TODO Aria attributes missing
 export function mountTabs(root, tabs = [], initActiveTabId = '') {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Root element for Tabs not found');
   }
 
+  if (!Array.isArray(tabs)) {
+    throw new Error('Tabs must be an array');
+  }
+
   if (tabs.length === 0) {
     throw new Error('Tabs cannot be an empty array');
   }
+
+  root.dataset.component = 'tabs';
 
   // Active tab defaults to the 0'th tab if not provided
   let activeTabId = tabs.find((tab) => tab.id === initActiveTabId)
