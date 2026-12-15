@@ -1,23 +1,19 @@
+import './table.module.css';
+
 export function mountTable(root, rows = [], pageSize = 5) {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Table root not found');
   }
 
-  if (!Array.isArray(rows)) {
-    throw new Error('Table rows must be an array');
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new Error('Table rows must be an non-empty array');
   }
 
-  if (rows.length === 0) {
-    throw new Error('Table rows must not be empty');
+  if (typeof pageSize !== 'number' || pageSize < 1) {
+    throw new Error('Table page size must be a number >= 1');
   }
 
-  if (typeof pageSize !== 'number') {
-    throw new Error('Table page size must be a number');
-  }
-
-  if (pageSize < 1) {
-    throw new Error('Table page size must be >= 1');
-  }
+  root.dataset.component = 'table';
 
   const table = document.createElement('table');
   const thead = document.createElement('thead');
@@ -26,38 +22,44 @@ export function mountTable(root, rows = [], pageSize = 5) {
   const nextBtn = document.createElement('button');
   const prevBtn = document.createElement('button');
 
-  const lastPage = Math.ceil(rows.length / pageSize) - 1;
+  const numPages = Math.ceil(rows.length / pageSize) - 1;
   let currentPage = 0;
 
+  // TODO: The keys of the object are not meant to be display values
   const tableHeaders = Object.keys(rows[0]);
+  const headerRow = document.createElement('tr');
   for (const header of tableHeaders) {
     const th = document.createElement('th');
     th.textContent = header;
-    thead.append(th);
+    headerRow.append(th);
   }
+  thead.append(headerRow);
 
   const renderTableBody = (newPage) => {
-    currentPage = Math.max(0, Math.min(newPage, lastPage));
+    if (newPage < 0 || newPage > numPages) {
+      return;
+    }
 
-    tbody.replaceChildren();
+    currentPage = newPage;
+    tbody.replaceChildren(); // Instead of emptying and filling can I replace all at once? Also, Is that faster?
 
     const paginatedRows = rows.slice(
       currentPage * pageSize,
       (currentPage + 1) * pageSize,
     );
+
     for (const row of paginatedRows) {
       const tr = document.createElement('tr');
-      for (const val of Object.values(row)) {
+      for (const header of tableHeaders) {
         const td = document.createElement('td');
-        td.textContent = val;
+        td.textContent = row[header];
         tr.append(td);
       }
-
       tbody.append(tr);
     }
 
-    prevBtn.disabled = currentPage === 0;
-    nextBtn.disabled = currentPage === lastPage;
+    prevBtn.setAttribute('aria-disabled', String(currentPage === 0));
+    nextBtn.setAttribute('aria-disabled', String(currentPage === numPages));
   };
 
   prevBtn.textContent = '<';
