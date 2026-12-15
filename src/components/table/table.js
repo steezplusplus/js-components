@@ -22,7 +22,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
   const nextBtn = document.createElement('button');
   const prevBtn = document.createElement('button');
 
-  const numPages = Math.ceil(rows.length / pageSize) - 1;
+  const lastPage = Math.ceil(rows.length / pageSize) - 1;
   let currentPage = 0;
 
   // TODO: The keys of the object are not meant to be display values
@@ -36,7 +36,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
   thead.append(headerRow);
 
   const renderTableBody = (newPage) => {
-    if (newPage < 0 || newPage > numPages) {
+    if (newPage < 0 || newPage > lastPage) {
       return;
     }
 
@@ -59,7 +59,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
     }
 
     prevBtn.setAttribute('aria-disabled', String(currentPage === 0));
-    nextBtn.setAttribute('aria-disabled', String(currentPage === numPages));
+    nextBtn.setAttribute('aria-disabled', String(currentPage === lastPage));
   };
 
   prevBtn.textContent = '<';
