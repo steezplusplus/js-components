@@ -21,12 +21,11 @@ body {
 }
 
 .page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin: 4rem auto;
+  row-gap: 3rem;
   width: min(100% - 2rem, 40rem);
-}
-
-.page-header {
-  margin-bottom: 3rem;
 }
 
 .page-title,
@@ -48,10 +47,6 @@ body {
 .component-section__description {
   color: var(--color-text-muted);
   margin: 0.5rem 0;
-}
-
-.component-section + .component-section {
-  margin-top: 3rem;
 }
 
 [data-component] {
