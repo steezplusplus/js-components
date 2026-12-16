@@ -1,11 +1,12 @@
 import './accordion.module.css';
 
+// TODO: Keyboard controls
 export function mountAccordion(root, panels = []) {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Accordion root not found.');
   }
 
-  if (panels.length === 0) {
+  if (!Array.isArray(panels) || panels.length === 0) {
     throw new Error('Panels cannot be an empty array.');
   }
 

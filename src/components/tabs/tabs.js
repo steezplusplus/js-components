@@ -1,5 +1,6 @@
 import './tabs.module.css';
 
+// TODO: Keyboard controls
 export function mountTabs(root, tabs = [], initActiveTabId = '') {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Root element for Tabs not found');
