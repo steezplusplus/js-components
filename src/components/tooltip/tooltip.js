@@ -10,14 +10,16 @@ export function mountTooltip(root, description = '') {
   }
 
   root.dataset.component = 'tooltip';
+  const tooltipId = `tooltip-${crypto.randomUUID()}`;
 
   const toggleBtn = document.createElement('button');
+  toggleBtn.setAttribute('popovertarget', tooltipId);
+  toggleBtn.setAttribute('popovertargetaction', 'toggle');
+  toggleBtn.setAttribute('aria-label', 'Toggles tooltip display');
   toggleBtn.textContent = '?';
-  toggleBtn.setAttribute('popovertarget', 'mypopover'); // TODO: This cannot be hardcoded
-  toggleBtn.setAttribute('popovertargetaction', 'toggle'); // TODO: This could be defined by a param
 
   const popover = document.createElement('div');
-  popover.id = 'mypopover'; // TODO: This cannot be hardcoded
+  popover.id = tooltipId;
   popover.popover = 'auto';
   popover.textContent = description;
 
