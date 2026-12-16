@@ -9,8 +9,8 @@ export function mountTable(root, rows = [], pageSize = 5) {
     throw new Error('Table rows must be an non-empty array');
   }
 
-  if (typeof pageSize !== 'number' || pageSize < 1) {
-    throw new Error('Table page size must be a number >= 1');
+  if (typeof pageSize !== 'number' || pageSize < 1 || pageSize > 100) {
+    throw new Error('Table page size must be a number >= 1 and <= 100');
   }
 
   root.dataset.component = 'table';
@@ -22,7 +22,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
   const nextBtn = document.createElement('button');
   const prevBtn = document.createElement('button');
 
-  const lastPage = Math.ceil(rows.length / pageSize) - 1;
+  const numPages = Math.ceil(rows.length / pageSize);
   let currentPage = 0;
 
   // TODO: The keys of the object are not meant to be display values
@@ -36,7 +36,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
   thead.append(headerRow);
 
   const renderTableBody = (newPage) => {
-    if (newPage < 0 || newPage > lastPage) {
+    if (newPage < 0 || newPage > numPages - 1) {
       return;
     }
 
@@ -59,7 +59,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
     }
 
     prevBtn.setAttribute('aria-disabled', String(currentPage === 0));
-    nextBtn.setAttribute('aria-disabled', String(currentPage === lastPage));
+    nextBtn.setAttribute('aria-disabled', String(currentPage === numPages - 1));
   };
 
   prevBtn.textContent = '<';
