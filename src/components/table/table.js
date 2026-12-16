@@ -21,6 +21,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
   const tfooter = document.createElement('tfoot');
   const nextBtn = document.createElement('button');
   const prevBtn = document.createElement('button');
+  const paginationDisplay = document.createElement('p');
 
   const numPages = Math.ceil(rows.length / pageSize);
   let currentPage = 0;
@@ -28,6 +29,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
   // TODO: The keys of the object are not meant to be display values
   const tableHeaders = Object.keys(rows[0]);
   const headerRow = document.createElement('tr');
+
   for (const header of tableHeaders) {
     const th = document.createElement('th');
     th.textContent = header;
@@ -60,6 +62,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
 
     prevBtn.setAttribute('aria-disabled', String(currentPage === 0));
     nextBtn.setAttribute('aria-disabled', String(currentPage === numPages - 1));
+    paginationDisplay.textContent = `Displaying page ${currentPage + 1} of ${numPages}`;
   };
 
   prevBtn.textContent = '<';
@@ -74,7 +77,16 @@ export function mountTable(root, rows = [], pageSize = 5) {
     renderTableBody(currentPage + 1);
   });
 
-  tfooter.append(prevBtn, nextBtn);
+  const footerRow = document.createElement('tr');
+  const footerCell = document.createElement('td');
+  const paginationControls = document.createElement('div');
+
+  footerCell.colSpan = tableHeaders.length;
+
+  paginationControls.append(prevBtn, paginationDisplay, nextBtn);
+  footerCell.append(paginationControls);
+  footerRow.append(footerCell);
+  tfooter.append(footerRow);
   table.append(thead, tbody, tfooter);
   root.append(table);
 

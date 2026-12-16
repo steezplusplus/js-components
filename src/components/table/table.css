@@ -19,6 +19,17 @@
     color: var(--color-text-muted);
   }
 
+  & tfoot td > div {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  & tfoot p {
+    margin: 0;
+  }
+
   & button {
     min-width: 2.25rem;
     border: 0;
