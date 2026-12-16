@@ -63,11 +63,13 @@ export function mountTable(root, rows = [], pageSize = 5) {
   };
 
   prevBtn.textContent = '<';
+  prevBtn.setAttribute('aria-label', 'Previous page');
   prevBtn.addEventListener('click', () => {
     renderTableBody(currentPage - 1);
   });
 
   nextBtn.textContent = '>';
+  nextBtn.setAttribute('aria-label', 'Next page');
   nextBtn.addEventListener('click', () => {
     renderTableBody(currentPage + 1);
   });
