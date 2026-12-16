@@ -1,4 +1,4 @@
-import './tabs.module.css';
+import './tabs.css';
 
 // TODO: Keyboard controls
 export function mountTabs(root, tabs = [], initActiveTabId = '') {

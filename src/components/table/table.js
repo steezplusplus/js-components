@@ -1,4 +1,4 @@
-import './table.module.css';
+import './table.css';
 
 export function mountTable(root, rows = [], pageSize = 5) {
   if (!(root instanceof HTMLElement)) {
