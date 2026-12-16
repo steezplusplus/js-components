@@ -1,13 +1,22 @@
 import { mountAccordion } from './components/accordion/accordion';
 import { mountTabs } from './components/tabs/tabs';
 import { mountTable } from './components/table/table';
-import { accordionProps, tabsProps, tableProps } from './constants';
+import {
+  accordionProps,
+  tabsProps,
+  tableProps,
+  tooltipProps,
+} from './constants';
+import { mountTooltip } from './components/tooltip/tooltip';
 
-const accordionRoot = document.getElementById('accordion-root');
+const accordionRoot = document.querySelector('#accordion-root');
 mountAccordion(accordionRoot, accordionProps);
 
-const tabsRoot = document.getElementById('tabs-root');
+const tabsRoot = document.querySelector('#tabs-root');
 mountTabs(tabsRoot, tabsProps);
 
-const tableRoot = document.getElementById('table-root');
+const tableRoot = document.querySelector('#table-root');
 mountTable(tableRoot, tableProps);
+
+const tooltipRoot = document.querySelector('#tooltip-root');
+mountTooltip(tooltipRoot, tooltipProps);

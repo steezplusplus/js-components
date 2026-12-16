@@ -105,3 +105,5 @@ export const tableProps = [
     'Header 5': loremIpsum({ count: 1, units: 'word' }),
   },
 ];
+
+export const tooltipProps = 'tooltip description';

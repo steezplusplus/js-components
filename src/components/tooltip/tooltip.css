@@ -1,0 +1,16 @@
+[data-component='tooltip'] {
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    width: 2.25rem;
+    border-radius: 5rem;
+    background-color: inherit;
+  }
+
+  :popover-open {
+    margin: 0;
+    position-area: right;
+  }
+}
