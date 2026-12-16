@@ -1,16 +1,37 @@
 [data-component='tooltip'] {
   button {
-    display: flex;
     align-items: center;
-    justify-content: center;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+    display: flex;
+    font: inherit;
+    font-weight: 600;
     height: 2.25rem;
+    justify-content: center;
     width: 2.25rem;
-    border-radius: 5rem;
-    background-color: inherit;
+  }
+
+  button:hover {
+    background-color: var(--color-page);
   }
 
   :popover-open {
-    margin: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    color: var(--color-text);
+    font: inherit;
+    max-width: min(20rem, calc(100vw - 2rem));
+    padding: 0.75rem 1rem;
+  }
+}
+
+@supports (position-area: right) {
+  [data-component='tooltip'] :popover-open {
+    margin-left: 0.5rem;
     position-area: right;
   }
 }

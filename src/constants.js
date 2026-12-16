@@ -106,4 +106,4 @@ export const tableProps = [
   },
 ];
 
-export const tooltipProps = 'tooltip description';
+export const tooltipProps = loremIpsum({ count: 2, units: 'sentences' });
