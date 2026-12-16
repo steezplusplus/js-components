@@ -4,6 +4,13 @@
     border-collapse: collapse;
   }
 
+  & caption {
+    caption-side: top;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    padding: 0 0 0.75rem;
+  }
+
   & th {
     font-weight: 600;
   }

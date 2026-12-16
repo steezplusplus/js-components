@@ -19,9 +19,12 @@ export function mountTable(root, rows = [], pageSize = 5) {
   const thead = document.createElement('thead');
   const tbody = document.createElement('tbody');
   const tfooter = document.createElement('tfoot');
+  const caption = document.createElement('caption');
   const nextBtn = document.createElement('button');
   const prevBtn = document.createElement('button');
   const paginationDisplay = document.createElement('p');
+
+  caption.textContent = 'Table Caption';
 
   const numPages = Math.ceil(rows.length / pageSize);
   let currentPage = 0;
@@ -87,7 +90,7 @@ export function mountTable(root, rows = [], pageSize = 5) {
   footerCell.append(paginationControls);
   footerRow.append(footerCell);
   tfooter.append(footerRow);
-  table.append(thead, tbody, tfooter);
+  table.append(caption, thead, tbody, tfooter);
   root.append(table);
 
   renderTableBody(0);
