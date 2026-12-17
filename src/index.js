@@ -23,4 +23,4 @@ const tooltipRoot = document.querySelector('#tooltip-root');
 mountTooltip(tooltipRoot, tooltipProps);
 
 const ratingRoot = document.querySelector('#rating-root');
-mountRating(ratingRoot);
+mountRating(ratingRoot, { initRating: 0, numStars: 5 });

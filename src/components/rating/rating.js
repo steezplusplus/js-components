@@ -1,7 +1,7 @@
 import './rating.css';
 
-export function mountRating(root, initRating = 0, numStars = 5) {
-  if (!(root instanceof HTMLElement)) {
+export function mountRating($root, { initRating = 0, numStars = 5 }) {
+  if (!($root instanceof HTMLElement)) {
     throw new Error('Rating root not found');
   }
 
@@ -13,23 +13,21 @@ export function mountRating(root, initRating = 0, numStars = 5) {
     throw new Error('Number of stars must be >= 1 and <= 10');
   }
 
-  root.dataset.component = 'rating';
-  let rating = initRating;
+  $root.dataset.component = 'rating';
 
   const render = (rating) => {
     const stars = [];
-    for (let i = 0; i < numStars; i++) {
+    for (let i = 1; i <= numStars; i++) {
       const star = document.createElement('button');
-      star.textContent = i < rating ? '★' : '☆';
+      star.textContent = i <= rating ? '★' : '☆';
       stars.push(star);
 
       star.addEventListener('click', () => {
-        rating = i + 1;
-        render(rating);
+        render(rating === i ? 0 : i);
       });
     }
-    root.replaceChildren(...stars);
+    $root.replaceChildren(...stars);
   };
 
-  render(rating);
+  render(initRating);
 }
