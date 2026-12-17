@@ -2,13 +2,15 @@ import { loremIpsum } from 'lorem-ipsum';
 
 export const accordionProps = [
   {
-    id: '0',
     title: 'Panel 1',
     content: loremIpsum({ count: 3, units: 'sentences' }),
   },
   {
-    id: '1',
     title: 'Panel 2',
+    content: loremIpsum({ count: 3, units: 'sentences' }),
+  },
+  {
+    title: 'Panel 3',
     content: loremIpsum({ count: 3, units: 'sentences' }),
   },
 ];
@@ -22,6 +24,11 @@ export const tabsProps = [
   {
     id: '1',
     label: 'Tab 2',
+    content: loremIpsum({ count: 3, units: 'sentences' }),
+  },
+  {
+    id: '2',
+    label: 'Tab 3',
     content: loremIpsum({ count: 3, units: 'sentences' }),
   },
 ];

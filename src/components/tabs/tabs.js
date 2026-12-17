@@ -6,12 +6,8 @@ export function mountTabs(root, tabs = [], initActiveTabId = '') {
     throw new Error('Root element for Tabs not found');
   }
 
-  if (!Array.isArray(tabs)) {
-    throw new Error('Tabs must be an array');
-  }
-
-  if (tabs.length === 0) {
-    throw new Error('Tabs cannot be an empty array');
+  if (!Array.isArray(tabs) || tabs.length === 0) {
+    throw new Error('Tabs cannot be an empty array.');
   }
 
   root.dataset.component = 'tabs';
@@ -37,6 +33,7 @@ export function mountTabs(root, tabs = [], initActiveTabId = '') {
 
   for (const tab of tabs) {
     const { id, label, content } = tab;
+    const tabPanelAriaId = `tab-panel-${crypto.randomUUID()}`;
 
     const tabBtn = document.createElement('button');
     tabBtn.setAttribute('role', 'tab');
@@ -44,15 +41,13 @@ export function mountTabs(root, tabs = [], initActiveTabId = '') {
     const tabPanel = document.createElement('div');
     tabPanel.setAttribute('role', 'tabpanel');
 
-    const tabPanelId = `tab-panel-${id}`;
-
     tabBtn.textContent = label;
     tabBtn.setAttribute('type', 'button');
-    tabBtn.setAttribute('aria-controls', tabPanelId);
+    tabBtn.setAttribute('aria-controls', tabPanelAriaId);
     tabBtn.setAttribute('aria-selected', id === activeTabId);
 
     tabPanel.textContent = content;
-    tabPanel.id = tabPanelId;
+    tabPanel.id = tabPanelAriaId;
     tabPanel.hidden = id !== activeTabId;
 
     tabBtn.addEventListener('click', () => updateActiveTab(id));

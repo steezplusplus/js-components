@@ -13,9 +13,9 @@ export function mountAccordion(root, panels = []) {
   root.dataset.component = 'accordion';
 
   const panelItems = panels.map((panel) => {
-    const { id, title, content } = panel;
-    const panelSectionId = `panel-${id}`;
-    const panelButtonId = `panel-btn-${id}`;
+    const { title, content } = panel;
+    const panelSectionAriaId = `panel-${crypto.randomUUID()}`;
+    const panelButtonAriaId = `panel-btn-${crypto.randomUUID()}`;
 
     const panelItem = document.createElement('div');
 
@@ -23,10 +23,10 @@ export function mountAccordion(root, panels = []) {
 
     const panelButton = document.createElement('button');
     panelButton.textContent = title;
-    panelButton.id = panelButtonId;
+    panelButton.id = panelButtonAriaId;
     panelButton.type = 'button';
     panelButton.setAttribute('aria-expanded', 'false');
-    panelButton.setAttribute('aria-controls', panelSectionId);
+    panelButton.setAttribute('aria-controls', panelSectionAriaId);
 
     const panelIcon = document.createElement('span');
     panelIcon.dataset.icon = 'plus-sign';
@@ -34,10 +34,10 @@ export function mountAccordion(root, panels = []) {
 
     const panelSection = document.createElement('div');
     panelSection.textContent = content;
-    panelSection.id = panelSectionId;
+    panelSection.id = panelSectionAriaId;
     panelSection.hidden = true;
     panelSection.role = 'region';
-    panelSection.setAttribute('aria-labelledby', panelButtonId);
+    panelSection.setAttribute('aria-labelledby', panelButtonAriaId);
 
     panelButton.addEventListener('click', () => {
       const isExpanded = panelButton.getAttribute('aria-expanded') === 'true';

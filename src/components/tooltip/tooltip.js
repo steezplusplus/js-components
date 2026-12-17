@@ -10,16 +10,16 @@ export function mountTooltip(root, description = '') {
   }
 
   root.dataset.component = 'tooltip';
-  const tooltipId = `tooltip-${crypto.randomUUID()}`;
+  const tooltipAriaId = `tooltip-${crypto.randomUUID()}`;
 
   const toggleBtn = document.createElement('button');
-  toggleBtn.setAttribute('popovertarget', tooltipId);
+  toggleBtn.setAttribute('popovertarget', tooltipAriaId);
   toggleBtn.setAttribute('popovertargetaction', 'toggle');
   toggleBtn.setAttribute('aria-label', 'Toggles tooltip display');
   toggleBtn.textContent = '?';
 
   const popover = document.createElement('div');
-  popover.id = tooltipId;
+  popover.id = tooltipAriaId;
   popover.popover = 'auto';
   popover.textContent = description;
 
