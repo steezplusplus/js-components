@@ -1,9 +1,3 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 :root {
   --color-border: #b8a47a;
   --color-page: Linen;
@@ -15,9 +9,8 @@
 body {
   background: var(--color-page);
   color: var(--color-text);
-  font:
-    16px/1.5 system-ui,
-    sans-serif;
+  font-size: 1rem;
+  font-family: system-ui, sans-serif;
 }
 
 .page {
