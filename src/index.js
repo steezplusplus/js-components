@@ -8,6 +8,7 @@ import {
   tooltipProps,
 } from './constants';
 import { mountTooltip } from './components/tooltip/tooltip';
+import { mountRating } from './components/rating/rating';
 
 const accordionRoot = document.querySelector('#accordion-root');
 mountAccordion(accordionRoot, accordionProps);
@@ -20,3 +21,6 @@ mountTable(tableRoot, tableProps);
 
 const tooltipRoot = document.querySelector('#tooltip-root');
 mountTooltip(tooltipRoot, tooltipProps);
+
+const ratingRoot = document.querySelector('#rating-root');
+mountRating(ratingRoot);
