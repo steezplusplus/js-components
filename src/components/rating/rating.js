@@ -5,12 +5,16 @@ export function mountRating($root, { initRating = 0, numStars = 5 }) {
     throw new Error('Rating root not found');
   }
 
-  if (initRating < 0 || initRating > numStars) {
-    throw new Error('Init rating must be >= 0 and <= numStars ');
+  if (!Number.isInteger(numStars) || numStars < 1 || numStars > 10) {
+    throw new Error('Number of stars must be >= 1 and <= 10');
   }
 
-  if (numStars < 1 || numStars > 10) {
-    throw new Error('Number of stars must be >= 1 and <= 10');
+  if (
+    !Number.isInteger(initRating) ||
+    initRating < 0 ||
+    initRating > numStars
+  ) {
+    throw new Error('Init rating must be an integer >= 0 and <= numStars');
   }
 
   $root.dataset.component = 'rating';
