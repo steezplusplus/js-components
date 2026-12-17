@@ -7,7 +7,6 @@
     color: var(--color-text);
     cursor: pointer;
     display: flex;
-    font: inherit;
     font-weight: 600;
     height: 2.25rem;
     justify-content: center;

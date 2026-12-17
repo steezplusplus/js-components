@@ -33,17 +33,12 @@
     width: 100%;
   }
 
-  & tfoot p {
-    margin: 0;
-  }
-
   & button {
     min-width: 2.25rem;
     border: 0;
     padding: 0.5rem;
     background: none;
     color: inherit;
-    font: inherit;
     cursor: pointer;
   }
 

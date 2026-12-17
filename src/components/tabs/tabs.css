@@ -11,7 +11,6 @@
     border-bottom: 2px solid transparent;
     background: none;
     color: inherit;
-    font: inherit;
     font-weight: 600;
     cursor: pointer;
   }
@@ -23,9 +22,5 @@
   [role='tablist'] + :has(> [role='tabpanel']) {
     padding: 1rem 0;
     color: var(--color-text-muted);
-  }
-
-  [role='tablist'] + :has(> [role='tabpanel']) > [role='tabpanel'] {
-    margin: 0;
   }
 }
