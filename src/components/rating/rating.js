@@ -19,19 +19,28 @@ export function mountRating($root, { initRating = 0, numStars = 5 }) {
 
   $root.dataset.component = 'rating';
 
-  const render = (rating) => {
-    const stars = [];
-    for (let i = 1; i <= numStars; i++) {
-      const star = document.createElement('button');
-      star.textContent = i <= rating ? '★' : '☆';
-      stars.push(star);
+  let rating = initRating;
+  const stars = [];
 
-      star.addEventListener('click', () => {
-        render(rating === i ? 0 : i);
-      });
+  const render = () => {
+    for (let i = 0; i < stars.length; i++) {
+      const isSelected = i < rating;
+      stars[i].textContent = isSelected ? '★' : '☆';
     }
-    $root.replaceChildren(...stars);
   };
 
-  render(initRating);
+  for (let i = 1; i <= numStars; i++) {
+    const star = document.createElement('button');
+    star.type = 'button';
+    star.textContent = '☆';
+    stars.push(star);
+
+    star.addEventListener('click', () => {
+      rating = i;
+      render();
+    });
+  }
+
+  $root.replaceChildren(...stars);
+  render();
 }
