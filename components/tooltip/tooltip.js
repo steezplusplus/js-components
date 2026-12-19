@@ -1,5 +1,3 @@
-import './tooltip.css';
-
 export function mountTooltip(root, description = '') {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Tooltip root not found');

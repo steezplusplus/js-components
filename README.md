@@ -1,10 +1,13 @@
 ## Steez UI
 
-HTML and CSS only components for server-rendered apps.
+Small, reusable interface components built with HTML, CSS, and JavaScript when
+needed. Component source lives in `components/`; the Vite-powered documentation
+and demo site lives in `site/`.
 
-## Under construction
-
-More info soon
+The site imports components using the `@components` alias. Component styles are
+available individually or through `components/index.css`, which establishes
+the library's cascade-layer order and imports its shared reset and design
+tokens.
 
 ## Available commands
 
