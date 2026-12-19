@@ -1,17 +1,10 @@
-## JS Components
+## Steez UI
 
-This project contains a collection of UI components built with JavaScript, CSS, and HTML. Styling is intentionally minimal so the examples emphasize component interactions rather than visual design.
+HTML and CSS only components for server-rendered apps.
 
-## Motivation
+## Under construction
 
-Client-side rendering libraries such as React, Svelte, Angular, and Vue dominate the market. However, for many sites, a client-side framework is unnecessary. Framework APIs also change over time, while underlying patterns implemented with plain JavaScript remain useful.
-
-## Get started
-
-```sh
-npm install
-npm run dev
-```
+More info soon
 
 ## Available commands
 
