@@ -28,7 +28,7 @@ body {
   margin: 0.5rem 0;
 }
 
-[data-component] {
+.component-section__preview {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
