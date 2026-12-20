@@ -1,8 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
-const repoRoot = fileURLToPath(new URL('.', import.meta.url));
-
 export default defineConfig({
   root: fileURLToPath(new URL('./site/', import.meta.url)),
   resolve: {
@@ -13,7 +11,7 @@ export default defineConfig({
   },
   server: {
     fs: {
-      allow: [repoRoot],
+      allow: [fileURLToPath(new URL('.', import.meta.url))],
     },
   },
   build: {
