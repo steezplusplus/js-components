@@ -7,7 +7,7 @@ import {
   tabsProps,
   tableProps,
   tooltipProps,
-} from './examples';
+} from './constants';
 import { mountTooltip } from '@components/tooltip/tooltip';
 
 const accordionRoot = document.querySelector('#accordion-root');
