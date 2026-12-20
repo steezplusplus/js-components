@@ -1,5 +1,3 @@
-import './accordion.css';
-
 // TODO: Keyboard controls
 export function mountAccordion(root, panels = []) {
   if (!(root instanceof HTMLElement)) {

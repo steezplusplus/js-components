@@ -1,5 +1,3 @@
-import './table.css';
-
 export function mountTable(root, rows = [], pageSize = 5) {
   if (!(root instanceof HTMLElement)) {
     throw new Error('Table root not found');
