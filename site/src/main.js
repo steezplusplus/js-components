@@ -1,4 +1,4 @@
-import '@components/index.css';
+import '@styles/index.css';
 import { mountAccordion } from '@components/accordion/accordion';
 import { mountTabs } from '@components/tabs/tabs';
 import { mountTable } from '@components/table/table';

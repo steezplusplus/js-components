@@ -8,6 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@components': fileURLToPath(new URL('./components/', import.meta.url)),
+      '@styles': fileURLToPath(new URL('./styles/', import.meta.url)),
     },
   },
   server: {

@@ -1,8 +1,0 @@
-@layer steez.reset, steez.tokens, steez.components;
-
-@import './reset.css' layer(steez.reset);
-@import './tokens.css' layer(steez.tokens);
-@import './accordion/accordion.css' layer(steez.components);
-@import './table/table.css' layer(steez.components);
-@import './tabs/tabs.css' layer(steez.components);
-@import './tooltip/tooltip.css' layer(steez.components);
