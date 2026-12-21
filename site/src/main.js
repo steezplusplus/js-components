@@ -1,17 +1,13 @@
 import '@styles/index.css';
-import { mountAccordion } from '@components/accordion/accordion';
+import details from '@components/details/details.html?raw';
+import accordion from '@components/accordion/accordion.html?raw';
 import { mountTabs } from '@components/tabs/tabs';
 import { mountTable } from '@components/table/table';
-import {
-  accordionProps,
-  tabsProps,
-  tableProps,
-  tooltipProps,
-} from './constants';
+import { tabsProps, tableProps, tooltipProps } from './constants';
 import { mountTooltip } from '@components/tooltip/tooltip';
 
-const accordionRoot = document.querySelector('#accordion-root');
-mountAccordion(accordionRoot, accordionProps);
+document.querySelector('#accordion-root').innerHTML = accordion;
+document.querySelector('#details-root').innerHTML = details;
 
 const tabsRoot = document.querySelector('#tabs-root');
 mountTabs(tabsRoot, tabsProps);

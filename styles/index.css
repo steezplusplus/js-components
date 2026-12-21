@@ -3,6 +3,7 @@
 @import './reset.css' layer(steez.reset);
 @import './tokens.css' layer(steez.tokens);
 @import './accordion.css' layer(steez.components);
+@import './details.css' layer(steez.components);
 @import './table.css' layer(steez.components);
 @import './tabs.css' layer(steez.components);
 @import './tooltip.css' layer(steez.components);
